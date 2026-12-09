@@ -33,7 +33,7 @@
       <div
         v-motion
         :initial="{ opacity: 0, y: 20 }"
-        :enter="{ opacity: 1, y: 0, transition: { duration: 700 } }"
+        :enter="{ opacity: 1, y: 0, transition: { duration: 400 } }"
         class="flex flex-col items-center mb-20 text-center"
       >
         <span class="text-primary text-[11px] tracking-[0.4em] uppercase mb-4">Location</span>
@@ -56,7 +56,7 @@
         <div
           v-motion
           :initial="{ opacity: 0, y: 30 }"
-          :enter="{ opacity: 1, y: 0, transition: { duration: 700, delay: 200 } }"
+          :enter="{ opacity: 1, y: 0, transition: { duration: 400 } }"
           class="mb-16"
         >
           <div class="border border-border overflow-hidden">
@@ -78,7 +78,7 @@
         <div
           v-motion
           :initial="{ opacity: 0, y: 30 }"
-          :visibleOnce="{ opacity: 1, y: 0, transition: { duration: 600, delay: 300 } }"
+          :visibleOnce="{ opacity: 1, y: 0, transition: { duration: 300 } }"
           class="border border-border bg-card p-8 md:p-12"
         >
           <!-- 店舗名 -->

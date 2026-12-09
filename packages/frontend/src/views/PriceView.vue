@@ -24,7 +24,7 @@
       <div
         v-motion
         :initial="{ opacity: 0, y: 20 }"
-        :enter="{ opacity: 1, y: 0, transition: { duration: 700 } }"
+        :enter="{ opacity: 1, y: 0, transition: { duration: 400 } }"
         class="flex flex-col items-center mb-20 text-center"
       >
         <span class="text-primary text-[11px] tracking-[0.4em] uppercase mb-4">System</span>
@@ -42,6 +42,24 @@
         <span class="block w-12 h-px bg-primary mt-6" />
       </div>
 
+      <!-- メニュー表の画像（テキスト料金表と同じ内容の原本）。ページ最上部に置く -->
+      <section
+        v-motion
+        :initial="{ opacity: 0, y: 20 }"
+        :enter="{ opacity: 1, y: 0, transition: { duration: 400 } }"
+        class="max-w-3xl mx-auto mb-20"
+      >
+        <div class="flex items-center gap-3 mb-8">
+          <span class="w-1 h-4 bg-primary block" />
+          <h2 class="text-lg font-light tracking-[0.15em] uppercase text-foreground">Menu</h2>
+          <span class="flex-1 h-px bg-border" />
+        </div>
+        <p class="text-xs text-muted-foreground mb-6 tracking-wide">
+          店内メニュー表です。画像をタップすると拡大表示します。
+        </p>
+        <MenuImageGallery :images="MENU_IMAGES" />
+      </section>
+
       <!-- ローディング -->
       <div v-if="isLoading" class="flex justify-center py-20">
         <p class="text-sm text-muted-foreground tracking-wider">Loading...</p>
@@ -55,11 +73,11 @@
       <!-- 料金カテゴリ -->
       <div v-else class="max-w-3xl mx-auto space-y-16">
         <section
-          v-for="(entry, catIdx) in menuList"
+          v-for="entry in menuList"
           :key="entry.category.id"
           v-motion
-          :initial="{ opacity: 0, y: 30 }"
-          :visibleOnce="{ opacity: 1, y: 0, transition: { duration: 600, delay: catIdx * 150 } }"
+          :initial="{ opacity: 0, y: 16 }"
+          :visibleOnce="{ opacity: 1, y: 0, transition: { duration: 300 } }"
         >
           <!-- カテゴリヘッダー -->
           <div class="flex items-center gap-3 mb-8">
@@ -100,29 +118,11 @@
         </section>
       </div>
 
-      <!-- メニュー表の画像（テキスト料金表と同じ内容の原本） -->
-      <section
-        v-motion
-        :initial="{ opacity: 0, y: 30 }"
-        :visibleOnce="{ opacity: 1, y: 0, transition: { duration: 600 } }"
-        class="max-w-3xl mx-auto mt-20"
-      >
-        <div class="flex items-center gap-3 mb-8">
-          <span class="w-1 h-4 bg-primary block" />
-          <h2 class="text-lg font-light tracking-[0.15em] uppercase text-foreground">Menu</h2>
-          <span class="flex-1 h-px bg-border" />
-        </div>
-        <p class="text-xs text-muted-foreground mb-6 tracking-wide">
-          店内メニュー表です。画像をタップすると拡大表示します。
-        </p>
-        <MenuImageGallery :images="MENU_IMAGES" />
-      </section>
-
       <!-- 注意書き -->
       <div
         v-motion
         :initial="{ opacity: 0 }"
-        :visibleOnce="{ opacity: 1, transition: { duration: 500, delay: 600 } }"
+        :visibleOnce="{ opacity: 1, transition: { duration: 300 } }"
         class="max-w-3xl mx-auto mt-16 text-center"
       >
         <p class="text-[11px] text-muted-foreground tracking-wide leading-relaxed">
