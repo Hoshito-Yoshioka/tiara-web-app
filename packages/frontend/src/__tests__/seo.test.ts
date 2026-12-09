@@ -54,6 +54,12 @@ describe('SEO コピーの機械検証', () => {
     })
   })
 
+  describe('PAGE_META.price の description', () => {
+    it('料金は税・サービス料別のため「税込」と記載しない（spec: menu-price-update R3.2）', () => {
+      expect(PAGE_META.price.description).not.toContain('税込')
+    })
+  })
+
   describe('PAGE_META の下層 title', () => {
     it('下層ページの title 固有部が互いに重複しない', () => {
       const titles = Object.values(PAGE_META)
