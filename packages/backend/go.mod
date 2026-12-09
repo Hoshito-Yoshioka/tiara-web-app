@@ -3,7 +3,7 @@ module tiara-web-app/backend
 go 1.26.10
 
 require (
-	github.com/labstack/echo/v4 v4.16.1
+	github.com/labstack/echo/v4 v4.16.6
 	github.com/spf13/viper v1.21.0
 )
 
