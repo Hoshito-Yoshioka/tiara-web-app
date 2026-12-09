@@ -2,7 +2,7 @@
 # BFF (Hono) - Multi-stage build
 # Docker context はリポジトリルートを想定
 # ==============================
-FROM node:20-alpine AS builder
+FROM node:24-alpine AS builder
 
 RUN corepack enable && corepack prepare pnpm@9 --activate
 
@@ -17,7 +17,7 @@ RUN pnpm --filter bff build
 # ==============================
 # Runtime
 # ==============================
-FROM node:20-alpine
+FROM node:24-alpine
 
 WORKDIR /app
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
