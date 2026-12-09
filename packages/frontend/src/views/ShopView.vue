@@ -23,7 +23,7 @@
       <div
         v-motion
         :initial="{ opacity: 0, y: 20 }"
-        :enter="{ opacity: 1, y: 0, transition: { duration: 700 } }"
+        :enter="{ opacity: 1, y: 0, transition: { duration: 400 } }"
         class="flex flex-col items-center mb-20 text-center"
       >
         <span class="text-primary text-[11px] tracking-[0.4em] uppercase mb-4">Our Club</span>
@@ -67,11 +67,11 @@
       <!-- 店舗リスト -->
       <div v-else class="space-y-24">
         <article
-          v-for="(shop, index) in shops"
+          v-for="shop in shops"
           :key="shop.id"
           v-motion
           :initial="{ opacity: 0, y: 40 }"
-          :visibleOnce="{ opacity: 1, y: 0, transition: { duration: 600, delay: index * 200 } }"
+          :visibleOnce="{ opacity: 1, y: 0, transition: { duration: 300 } }"
           class="max-w-3xl mx-auto"
         >
           <!-- 店舗名 -->

@@ -40,7 +40,7 @@
       <div
         v-motion
         :initial="{ opacity: 0, y: 30 }"
-        :enter="{ opacity: 1, y: 0, transition: { duration: 1000, delay: 200 } }"
+        :enter="{ opacity: 1, y: 0, transition: { duration: 400 } }"
         class="relative z-10 text-white px-6 flex flex-col items-center"
       >
         <!-- ゴールドラインアクセント -->
@@ -86,7 +86,7 @@
       <div
         v-motion
         :initial="{ opacity: 0, y: 20 }"
-        :visibleOnce="{ opacity: 1, y: 0, transition: { duration: 700 } }"
+        :visibleOnce="{ opacity: 1, y: 0, transition: { duration: 300 } }"
         class="flex flex-col items-center mb-16"
       >
         <span class="text-primary text-[11px] tracking-[0.4em] uppercase mb-4">Our Club</span>
@@ -101,7 +101,7 @@
         v-if="shop"
         v-motion
         :initial="{ opacity: 0, y: 30 }"
-        :visibleOnce="{ opacity: 1, y: 0, transition: { duration: 600 } }"
+        :visibleOnce="{ opacity: 1, y: 0, transition: { duration: 300 } }"
         class="max-w-2xl mx-auto"
       >
         <div

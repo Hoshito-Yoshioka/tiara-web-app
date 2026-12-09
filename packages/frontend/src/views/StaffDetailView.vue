@@ -145,7 +145,7 @@
       <div
         v-motion
         :initial="{ opacity: 0, x: -10 }"
-        :enter="{ opacity: 1, x: 0, transition: { duration: 500 } }"
+        :enter="{ opacity: 1, x: 0, transition: { duration: 400 } }"
         class="mb-12"
       >
         <button
@@ -184,7 +184,7 @@
         <div
           v-motion
           :initial="{ opacity: 0, y: 30 }"
-          :enter="{ opacity: 1, y: 0, transition: { duration: 700 } }"
+          :enter="{ opacity: 1, y: 0, transition: { duration: 400 } }"
           class="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-14 mb-20"
         >
           <!-- 写真（カルーセル対応） -->
@@ -311,7 +311,7 @@
           v-if="sortedSchedules.length > 0"
           v-motion
           :initial="{ opacity: 0, y: 30 }"
-          :visibleOnce="{ opacity: 1, y: 0, transition: { duration: 600, delay: 200 } }"
+          :visibleOnce="{ opacity: 1, y: 0, transition: { duration: 300 } }"
         >
           <!-- セクションヘッダー -->
           <div class="flex flex-col items-center mb-12 text-center">
