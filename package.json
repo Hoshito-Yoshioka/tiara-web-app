@@ -4,7 +4,8 @@
   "description": "A web application for the new club 'TIARA', built with Vue, Hono, and Go.",
   "pnpm": {
     "overrides": {
-      "jsdom": "^26.1.0"
+      "jsdom": "^26.1.0",
+      "@unhead/dom": "2.1.17"
     }
   },
   "scripts": {

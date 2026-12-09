@@ -12,9 +12,9 @@ RUN CGO_ENABLED=0 GOOS=linux go build -o server ./cmd/server
 # ==============================
 # Runtime
 # ==============================
-FROM alpine:3.21
+FROM alpine:3.24
 
-RUN apk add --no-cache ca-certificates postgresql-client
+RUN apk add --no-cache ca-certificates postgresql17-client
 
 WORKDIR /app
 COPY --from=builder /app/server .

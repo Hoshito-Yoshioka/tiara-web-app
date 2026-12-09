@@ -20,7 +20,7 @@
 
 | ツール                                                            | 推奨バージョン | インストール先          |
 | ----------------------------------------------------------------- | -------------- | ----------------------- |
-| [Node.js](https://nodejs.org/)                                    | v20 以上       | https://nodejs.org/     |
+| [Node.js](https://nodejs.org/)                                    | v24 以上       | https://nodejs.org/     |
 | [pnpm](https://pnpm.io/)                                          | v9 以上        | `npm install -g pnpm`   |
 | [Go](https://go.dev/)                                             | v1.22 以上     | https://go.dev/dl/      |
 | [Docker Desktop](https://www.docker.com/products/docker-desktop/) | 最新安定版     | https://www.docker.com/ |
