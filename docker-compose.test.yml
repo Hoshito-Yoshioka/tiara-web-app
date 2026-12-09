@@ -4,7 +4,7 @@
 
 services:
   db-test:
-    image: postgres:16-alpine
+    image: postgres:16.16-alpine
     restart: 'no'
     environment:
       POSTGRES_DB: tiara_test
