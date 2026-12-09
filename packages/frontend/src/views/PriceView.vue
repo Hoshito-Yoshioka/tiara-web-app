@@ -1,6 +1,8 @@
 <script setup lang="ts">
+  import MenuImageGallery from '@/components/MenuImageGallery.vue'
   import { useMenuApi } from '@/composables/useMenuApi'
   import { usePageMeta } from '@/composables/usePageMeta'
+  import { MENU_IMAGES } from '@/lib/menuImages'
   import { PAGE_META } from '@/lib/seo'
 
   const { menuList, isLoading, error, fetchMenus } = useMenuApi()
@@ -98,6 +100,24 @@
         </section>
       </div>
 
+      <!-- メニュー表の画像（テキスト料金表と同じ内容の原本） -->
+      <section
+        v-motion
+        :initial="{ opacity: 0, y: 30 }"
+        :visibleOnce="{ opacity: 1, y: 0, transition: { duration: 600 } }"
+        class="max-w-3xl mx-auto mt-20"
+      >
+        <div class="flex items-center gap-3 mb-8">
+          <span class="w-1 h-4 bg-primary block" />
+          <h2 class="text-lg font-light tracking-[0.15em] uppercase text-foreground">Menu</h2>
+          <span class="flex-1 h-px bg-border" />
+        </div>
+        <p class="text-xs text-muted-foreground mb-6 tracking-wide">
+          店内メニュー表です。画像をタップすると拡大表示します。
+        </p>
+        <MenuImageGallery :images="MENU_IMAGES" />
+      </section>
+
       <!-- 注意書き -->
       <div
         v-motion
@@ -106,7 +126,7 @@
         class="max-w-3xl mx-auto mt-16 text-center"
       >
         <p class="text-[11px] text-muted-foreground tracking-wide leading-relaxed">
-          ※ 表示価格はすべて税込です。<br />
+          ※ 表示価格には別途、消費税10%・サービス料10%を頂戴いたします。<br />
           ※ 料金は予告なく変更する場合がございます。
         </p>
       </div>
