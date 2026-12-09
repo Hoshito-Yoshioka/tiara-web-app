@@ -33,7 +33,7 @@
       <div
         v-motion
         :initial="{ opacity: 0, y: 20 }"
-        :enter="{ opacity: 1, y: 0, transition: { duration: 700 } }"
+        :enter="{ opacity: 1, y: 0, transition: { duration: 400 } }"
         class="flex flex-col items-center mb-16 text-center"
       >
         <span class="text-primary text-[11px] tracking-[0.4em] uppercase mb-4">Attendance</span>
@@ -72,7 +72,7 @@
         <section
           v-motion
           :initial="{ opacity: 0, y: 25 }"
-          :enter="{ opacity: 1, y: 0, transition: { duration: 700, delay: 150 } }"
+          :enter="{ opacity: 1, y: 0, transition: { duration: 400 } }"
           class="rounded-2xl border border-primary/30 bg-gradient-to-br from-card via-card to-primary/5 p-7 md:p-9"
         >
           <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
@@ -105,7 +105,7 @@
         <section
           v-motion
           :initial="{ opacity: 0, y: 25 }"
-          :enter="{ opacity: 1, y: 0, transition: { duration: 700, delay: 250 } }"
+          :enter="{ opacity: 1, y: 0, transition: { duration: 400 } }"
           class="space-y-6"
         >
           <div class="flex items-center justify-between gap-4">

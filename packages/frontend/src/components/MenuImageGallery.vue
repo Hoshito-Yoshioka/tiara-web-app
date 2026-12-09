@@ -11,10 +11,12 @@
   } from 'radix-vue'
   import { ChevronLeft, ChevronRight, X } from 'lucide-vue-next'
   import type { MenuImage } from '@/lib/menuImages'
+  import { resolveSwipeStep, type Point } from '@/lib/swipe'
 
   /**
    * メニュー表画像のギャラリー。
    * サムネイルをグリッド表示し、クリックで拡大表示（ダイアログ）する。
+   * 拡大表示中は左右のボタン・←/→ キー・スワイプで前後の画像へ移動できる。
    * フォーカストラップと Esc での閉じる操作は radix-vue の Dialog に任せる。
    */
   const props = defineProps<{ images: readonly MenuImage[] }>()
@@ -38,6 +40,27 @@
     if (activeIndex.value === null) return
     const count = props.images.length
     activeIndex.value = (activeIndex.value + step + count) % count
+  }
+
+  /** スワイプの開始点。null は追跡していない状態（2 本指の操作中など） */
+  let swipeStart: Point | null = null
+
+  function onTouchStart(event: TouchEvent) {
+    // ピンチ操作（2 本指）と、拡大中の画像の移動（パン）はスワイプとして扱わない
+    const isZoomed = (window.visualViewport?.scale ?? 1) > 1.01
+    if (event.touches.length !== 1 || isZoomed) {
+      swipeStart = null
+      return
+    }
+    swipeStart = { x: event.touches[0].clientX, y: event.touches[0].clientY }
+  }
+
+  function onTouchEnd(event: TouchEvent) {
+    const touch = event.changedTouches[0]
+    if (!swipeStart || !touch) return
+    const step = resolveSwipeStep(swipeStart, { x: touch.clientX, y: touch.clientY })
+    swipeStart = null
+    if (step !== 0) move(step)
   }
 </script>
 
@@ -72,6 +95,9 @@
           @keydown.left.prevent="move(-1)"
           @keydown.right.prevent="move(1)"
           @click.self="isOpen = false"
+          @touchstart.passive="onTouchStart"
+          @touchend.passive="onTouchEnd"
+          @touchcancel.passive="swipeStart = null"
         >
           <DialogTitle class="sr-only">メニュー表</DialogTitle>
           <DialogDescription class="sr-only">
@@ -84,7 +110,8 @@
             :alt="activeImage.alt"
             :width="activeImage.width"
             :height="activeImage.height"
-            class="block max-h-full max-w-full w-auto h-auto object-contain"
+            draggable="false"
+            class="block max-h-full max-w-full w-auto h-auto object-contain select-none"
           />
 
           <button

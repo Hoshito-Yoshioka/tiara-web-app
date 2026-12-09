@@ -36,7 +36,7 @@
       <div
         v-motion
         :initial="{ opacity: 0, y: 20 }"
-        :enter="{ opacity: 1, y: 0, transition: { duration: 700 } }"
+        :enter="{ opacity: 1, y: 0, transition: { duration: 400 } }"
         class="flex flex-col items-center mb-20 text-center"
       >
         <span class="text-primary text-[11px] tracking-[0.4em] uppercase mb-4">Our Team</span>
@@ -81,11 +81,11 @@
       <template v-else>
         <div class="max-w-4xl mx-auto space-y-6">
           <article
-            v-for="(staff, index) in staffList"
+            v-for="staff in staffList"
             :key="staff.id"
             v-motion
             :initial="{ opacity: 0, y: 30 }"
-            :visibleOnce="{ opacity: 1, y: 0, transition: { duration: 600, delay: index * 150 } }"
+            :visibleOnce="{ opacity: 1, y: 0, transition: { duration: 300 } }"
             class="group block"
             role="link"
             tabindex="0"
