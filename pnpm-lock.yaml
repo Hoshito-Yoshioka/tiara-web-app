@@ -39,20 +39,20 @@ importers:
   packages/bff:
     dependencies:
       '@hono/node-server':
-        specifier: ^1.19.10
-        version: 1.19.10(hono@4.12.2)
+        specifier: ^1.19.19
+        version: 1.19.19(hono@4.13.24)
       '@hono/swagger-ui':
         specifier: ^0.6.1
-        version: 0.6.1(hono@4.12.2)
+        version: 0.6.1(hono@4.13.24)
       '@hono/zod-openapi':
         specifier: 0.19.10
-        version: 0.19.10(hono@4.12.2)(zod@3.25.76)
+        version: 0.19.10(hono@4.13.24)(zod@3.25.76)
       '@hono/zod-validator':
         specifier: ^0.8.0
-        version: 0.8.0(hono@4.12.2)(zod@3.25.76)
+        version: 0.8.0(hono@4.13.24)(zod@3.25.76)
       hono:
-        specifier: ^4.5.1
-        version: 4.12.2
+        specifier: ^4.13.24
+        version: 4.13.24
       tsx:
         specifier: ^4.16.2
         version: 4.21.0
@@ -550,8 +550,8 @@ packages:
   '@floating-ui/vue@1.1.10':
     resolution: {integrity: sha512-vdf8f6rHnFPPLRsmL4p12wYl+Ux4mOJOkjzKEMYVnwdf7UFdvBtHlLvQyx8iKG5vhPRbDRgZxdtpmyigDPjzYg==}
 
-  '@hono/node-server@1.19.10':
-    resolution: {integrity: sha512-hZ7nOssGqRgyV3FVVQdfi+U4q02uB23bpnYpdvNXkYTRRyWx84b7yf1ans+dnJ/7h41sGL3CeQTfO+ZGxuO+Iw==}
+  '@hono/node-server@1.19.19':
+    resolution: {integrity: sha512-Fy9R7PACOzHU9LDpfnuzVyuVYevKQRcEG2mZhmfc+DRdmayEd3RVfa2XOt2IgGcPNgA77Yk63KBszepcMFK5Ng==}
     engines: {node: '>=18.14.1'}
     peerDependencies:
       hono: ^4
@@ -1491,8 +1491,8 @@ packages:
   hey-listen@1.0.8:
     resolution: {integrity: sha512-COpmrF2NOg4TBWUJ5UVyaCU2A88wEMkUPK4hNqyCkqHbxT92BbvfjoSozkAIIm6XhicGlJHhFdullInrdhwU8Q==}
 
-  hono@4.12.2:
-    resolution: {integrity: sha512-gJnaDHXKDayjt8ue0n8Gs0A007yKXj4Xzb8+cNjZeYsSzzwKc0Lr+OZgYwVfB0pHfUs17EPoLvrOsEaJ9mj+Tg==}
+  hono@4.13.24:
+    resolution: {integrity: sha512-p981GJXImXdtToFBi2P9SiopUeDDqGiFYj/J29F0bNw9QiiTS/pyU5MwA2VhJCOdg0BD9rCamVrxVSv23PxPeg==}
     engines: {node: '>=16.9.0'}
 
   hookable@6.1.1:
@@ -2694,30 +2694,30 @@ snapshots:
       - '@vue/composition-api'
       - vue
 
-  '@hono/node-server@1.19.10(hono@4.12.2)':
+  '@hono/node-server@1.19.19(hono@4.13.24)':
     dependencies:
-      hono: 4.12.2
+      hono: 4.13.24
 
-  '@hono/swagger-ui@0.6.1(hono@4.12.2)':
+  '@hono/swagger-ui@0.6.1(hono@4.13.24)':
     dependencies:
-      hono: 4.12.2
+      hono: 4.13.24
 
-  '@hono/zod-openapi@0.19.10(hono@4.12.2)(zod@3.25.76)':
+  '@hono/zod-openapi@0.19.10(hono@4.13.24)(zod@3.25.76)':
     dependencies:
       '@asteasolutions/zod-to-openapi': 7.3.4(zod@3.25.76)
-      '@hono/zod-validator': 0.7.6(hono@4.12.2)(zod@3.25.76)
-      hono: 4.12.2
+      '@hono/zod-validator': 0.7.6(hono@4.13.24)(zod@3.25.76)
+      hono: 4.13.24
       openapi3-ts: 4.5.0
       zod: 3.25.76
 
-  '@hono/zod-validator@0.7.6(hono@4.12.2)(zod@3.25.76)':
+  '@hono/zod-validator@0.7.6(hono@4.13.24)(zod@3.25.76)':
     dependencies:
-      hono: 4.12.2
+      hono: 4.13.24
       zod: 3.25.76
 
-  '@hono/zod-validator@0.8.0(hono@4.12.2)(zod@3.25.76)':
+  '@hono/zod-validator@0.8.0(hono@4.13.24)(zod@3.25.76)':
     dependencies:
-      hono: 4.12.2
+      hono: 4.13.24
       zod: 3.25.76
 
   '@humanfs/core@0.19.2':
@@ -3740,7 +3740,7 @@ snapshots:
 
   hey-listen@1.0.8: {}
 
-  hono@4.12.2: {}
+  hono@4.13.24: {}
 
   hookable@6.1.1: {}
 
